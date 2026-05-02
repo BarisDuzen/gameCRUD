@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* ========== BASE ========== */
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +19,7 @@ a {
     color: inherit;
 }
 
-/* ========== NAVBAR ========== */
+
 .navbar {
     background: #fff;
     border-bottom: 1px solid #e5e5e7;
@@ -64,14 +63,12 @@ a {
     color: #1d1d1f;
 }
 
-/* ========== CONTAINER ========== */
 .container {
     max-width: 960px;
     margin: 0 auto;
     padding: 2rem 1.5rem;
 }
 
-/* ========== HERO ========== */
 .hero {
     text-align: center;
     padding: 4rem 1rem;
@@ -97,7 +94,6 @@ a {
     gap: 10px;
 }
 
-/* ========== BUTTONS ========== */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -181,7 +177,6 @@ a {
     width: 100%;
 }
 
-/* ========== PAGE HEADER ========== */
 .page-header {
     display: flex;
     align-items: center;
@@ -195,7 +190,7 @@ a {
     letter-spacing: -0.5px;
 }
 
-/* ========== GAME CARDS GRID ========== */
+
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -276,7 +271,7 @@ a {
     flex: 1;
 }
 
-/* ========== EMPTY STATE ========== */
+
 .empty-state {
     text-align: center;
     padding: 4rem 1rem;
@@ -302,7 +297,6 @@ a {
     margin-bottom: 1.25rem;
 }
 
-/* ========== FORMS ========== */
 .form-container {
     max-width: 480px;
     margin: 1rem auto;
@@ -374,7 +368,6 @@ a {
     margin-top: 1.5rem;
 }
 
-/* ========== ANIMATIONS ========== */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -384,7 +377,6 @@ a {
     animation: fadeIn 0.4s ease both;
 }
 
-/* ========== RESPONSIVE ========== */
 @media (max-width: 640px) {
     .hero h1 { font-size: 1.8rem; }
     .container { padding: 1.25rem 1rem; }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Oyun Listesi — GameCRUD</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/static/css/style.css}" />
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="/">
+        🎮 GameCRUD
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/games/list" class="active">Oyunlar</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <div class="page-header animate-in">
+        <h1>Oyun Listesi</h1>
+        <a th:href="@{/games/getPageGameAdd}" class="btn btn-primary">+ Yeni Oyun Ekle</a>
+    </div>
+
+    <!-- Oyun Kartları -->
+    <div class="cards-grid animate-in">
+        <div class="game-card" th:each="data : ${datas}">
+
+            <div class="game-card-header">
+                <span class="game-card-title" th:text="${data.gameName}">Oyun Adı</span>
+                <span class="game-card-id" th:text="'#' + ${data.gameId}">#1</span>
+            </div>
+
+            <div class="game-card-details">
+                <div class="game-card-detail">
+                    <span class="detail-icon">📅</span>
+                    <span class="detail-value" th:text="${data.releaseYear}">2020</span>
+                </div>
+                <div class="game-card-detail">
+                    <span class="detail-icon">🏢</span>
+                    <span class="detail-value" th:text="${data.developer}">Yapımcı</span>
+                </div>
+                <div class="game-card-detail">
+                    <span class="detail-icon">🧑</span>
+                    <span class="detail-value" th:text="${data.mainChar}">Karakter</span>
+                </div>
+            </div>
+
+            <div class="game-card-actions">
+                <a class="btn btn-secondary btn-sm"
+                   th:href="@{/games/edit/{id}(id=${data.gameId})}">
+                    ✏️ Düzenle
+                </a>
+                <a class="btn btn-danger btn-sm"
+                   th:href="@{/games/gameDelete/{id}(id=${data.gameId})}"
+                   onclick="return confirm('Bu oyunu silmek istediğinize emin misiniz?')">
+                    🗑️ Sil
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Boş Durum -->
+    <div th:if="${#lists.isEmpty(datas)}" class="empty-state animate-in">
+        <div class="empty-icon">🎮</div>
+        <h3>Henüz oyun eklenmemiş</h3>
+        <p>İlk oyununu ekleyerek başla!</p>
+        <a th:href="@{/games/getPageGameAdd}" class="btn btn-primary">+ Oyun Ekle</a>
+    </div>
+
+</div>
+
+</body>
+</html>

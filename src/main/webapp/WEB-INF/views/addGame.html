@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Oyun Ekle — GameCRUD</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/static/css/style.css}" />
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="/">
+        🎮 GameCRUD
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/games/list">Oyunlar</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="form-container animate-in">
+        <div class="form-card">
+
+            <div class="form-title">
+                <h2>Yeni Oyun Ekle</h2>
+                <p>Koleksiyonuna yeni bir oyun ekle</p>
+            </div>
+
+            <form th:action="@{/games/save}"
+                  th:object="${game}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>Oyun Adı</label>
+                    <input type="text" class="form-control"
+                           th:field="*{gameName}"
+                           placeholder="Örn: The Last of Us"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Çıkış Yılı</label>
+                    <input type="number" class="form-control"
+                           th:field="*{releaseYear}"
+                           placeholder="Örn: 2013"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Yapımcı</label>
+                    <input type="text" class="form-control"
+                           th:field="*{developer}"
+                           placeholder="Örn: Naughty Dog"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Ana Karakter</label>
+                    <input type="text" class="form-control"
+                           th:field="*{mainChar}"
+                           placeholder="Örn: Joel"/>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success btn-block">✅ Kaydet</button>
+                    <a href="/games/list" class="btn btn-ghost btn-block">← Listeye Dön</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

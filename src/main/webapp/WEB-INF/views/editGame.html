@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Oyun Düzenle — GameCRUD</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/static/css/style.css}" />
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="navbar-brand" href="/">
+        🎮 GameCRUD
+    </a>
+    <ul class="navbar-nav">
+        <li><a href="/games/list">Oyunlar</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="form-container animate-in">
+        <div class="form-card">
+
+            <div class="form-title">
+                <h2>Oyun Düzenle</h2>
+                <p>Oyun bilgilerini güncelle</p>
+            </div>
+
+            <form th:action="@{/games/update}"
+                  th:object="${game}"
+                  method="post">
+
+                <input type="hidden" th:field="*{gameId}"/>
+
+                <div class="form-group">
+                    <label>Oyun Adı</label>
+                    <input type="text" class="form-control"
+                           th:field="*{gameName}"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Çıkış Yılı</label>
+                    <input type="number" class="form-control"
+                           th:field="*{releaseYear}"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Yapımcı</label>
+                    <input type="text" class="form-control"
+                           th:field="*{developer}"/>
+                </div>
+
+                <div class="form-group">
+                    <label>Ana Karakter</label>
+                    <input type="text" class="form-control"
+                           th:field="*{mainChar}"/>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">💾 Güncelle</button>
+                    <a href="/games/list" class="btn btn-ghost btn-block">← Listeye Dön</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

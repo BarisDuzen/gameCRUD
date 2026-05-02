@@ -21,33 +21,30 @@ public class GameDaoImpl implements GameDao {
 
     private static final Logger logger = LoggerFactory.getLogger(GameDaoImpl.class);
 
-    // Tüm oyunları listele
     @SuppressWarnings("unchecked")
     public List<Game> list() {
         return sessionFactory.getCurrentSession()
                 .createCriteria(Game.class).list();
     }
 
-    // Yeni oyun kaydet
     public boolean saveGame(Game game) {
         sessionFactory.getCurrentSession().save(game);
         return true;
     }
 
-    // ID'ye göre oyun getir
+
     public Game getGame(int id) {
         Session session = this.sessionFactory.getCurrentSession();
         Game game = (Game) session.get(Game.class, id);
         return game;
     }
 
-    // Oyunu güncelle
+
     public boolean updateGame(Game game) {
         sessionFactory.getCurrentSession().update(game);
         return true;
     }
 
-    // ID'ye göre oyun sil
     public void removeGame(int id) {
         Session session = this.sessionFactory.getCurrentSession();
         Game game = (Game) session.load(Game.class, id);
@@ -57,7 +54,6 @@ public class GameDaoImpl implements GameDao {
         logger.info("Oyun silindi, detay: " + game);
     }
 
-    // Nesneye göre sil
     public boolean delete(Game game) {
         try {
             sessionFactory.getCurrentSession().delete(game);

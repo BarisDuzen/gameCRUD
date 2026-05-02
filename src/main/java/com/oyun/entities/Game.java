@@ -28,7 +28,6 @@ public class Game {
     @Column(name = "mainChar")
     private String mainChar;
 
-    // --- Getter & Setter ---
 
     public int getGameId() {
         return gameId;

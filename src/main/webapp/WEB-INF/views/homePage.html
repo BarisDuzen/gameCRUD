@@ -11,7 +11,7 @@
 
 <nav class="navbar">
     <a class="navbar-brand" href="/">
-        🎮 GameCRUD
+        GameCRUD
     </a>
     <ul class="navbar-nav">
         <li><a href="/games/list" class="active">Oyunlar</a></li>
@@ -25,7 +25,7 @@
         <a th:href="@{/games/getPageGameAdd}" class="btn btn-primary">+ Yeni Oyun Ekle</a>
     </div>
 
-    <!-- Oyun Kartları -->
+
     <div class="cards-grid animate-in">
         <div class="game-card" th:each="data : ${datas}">
 
@@ -36,15 +36,15 @@
 
             <div class="game-card-details">
                 <div class="game-card-detail">
-                    <span class="detail-icon">📅</span>
+
                     <span class="detail-value" th:text="${data.releaseYear}">2020</span>
                 </div>
                 <div class="game-card-detail">
-                    <span class="detail-icon">🏢</span>
+
                     <span class="detail-value" th:text="${data.developer}">Yapımcı</span>
                 </div>
                 <div class="game-card-detail">
-                    <span class="detail-icon">🧑</span>
+
                     <span class="detail-value" th:text="${data.mainChar}">Karakter</span>
                 </div>
             </div>
@@ -52,21 +52,21 @@
             <div class="game-card-actions">
                 <a class="btn btn-secondary btn-sm"
                    th:href="@{/games/edit/{id}(id=${data.gameId})}">
-                    ✏️ Düzenle
+                     Düzenle
                 </a>
                 <a class="btn btn-danger btn-sm"
                    th:href="@{/games/gameDelete/{id}(id=${data.gameId})}"
                    onclick="return confirm('Bu oyunu silmek istediğinize emin misiniz?')">
-                    🗑️ Sil
+                     Sil
                 </a>
             </div>
 
         </div>
     </div>
 
-    <!-- Boş Durum -->
+
     <div th:if="${#lists.isEmpty(datas)}" class="empty-state animate-in">
-        <div class="empty-icon">🎮</div>
+        <div class="empty-icon"></div>
         <h3>Henüz oyun eklenmemiş</h3>
         <p>İlk oyununu ekleyerek başla!</p>
         <a th:href="@{/games/getPageGameAdd}" class="btn btn-primary">+ Oyun Ekle</a>

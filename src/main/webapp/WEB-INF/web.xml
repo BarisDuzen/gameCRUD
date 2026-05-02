@@ -6,13 +6,13 @@
 
   <display-name>GameCRUD Web Application</display-name>
 
-  <!-- ApplicationContext konumu -->
+
   <context-param>
     <param-name>contextConfigLocation</param-name>
     <param-value>WEB-INF/applicationContext.xml</param-value>
   </context-param>
 
-  <!-- DispatcherServlet -->
+
   <servlet>
     <servlet-name>SpringMVC</servlet-name>
     <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
@@ -24,12 +24,12 @@
     <url-pattern>/</url-pattern>
   </servlet-mapping>
 
-  <!-- Karşılama sayfası -->
+
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
   </welcome-file-list>
 
-  <!-- Context Listener -->
+
   <listener>
     <listener-class>
       org.springframework.web.context.ContextLoaderListener
@@ -42,7 +42,7 @@
     </listener-class>
   </listener>
 
-  <!-- UTF-8 Encoding Filter -->
+
   <filter>
     <filter-name>encoding-filter</filter-name>
     <filter-class>
